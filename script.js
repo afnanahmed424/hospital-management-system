@@ -30,6 +30,10 @@ var checkups = [
     { id: 4, patientId: 102, doctorId: 2, date: "2024-04-02", remarks: "Medicine given for 3 days" }
 ];
 
+function esc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 function showPage(page) {
     var pages = ["admin", "doctors", "patients", "checkups", "doctorProfile", "patientProfile"];
     for (var i = 0; i < pages.length; i++) {
@@ -41,7 +45,7 @@ function showPage(page) {
 function doctorName(id) {
     for (var i = 0; i < doctors.length; i++) {
         if (doctors[i].id == id) {
-            return doctors[i].name;
+            return esc(doctors[i].name);
         }
     }
     return "-";
@@ -50,7 +54,7 @@ function doctorName(id) {
 function patientName(id) {
     for (var i = 0; i < patients.length; i++) {
         if (patients[i].id == id) {
-            return patients[i].name;
+            return esc(patients[i].name);
         }
     }
     return "-";
@@ -80,8 +84,8 @@ function showRecent() {
         start = 0;
     }
     for (var i = checkups.length - 1; i >= start; i--) {
-        html += "<tr><td>" + checkups[i].date + "</td><td>" + patientName(checkups[i].patientId) +
-            "</td><td>" + doctorName(checkups[i].doctorId) + "</td><td>" + checkups[i].remarks + "</td></tr>";
+        html += "<tr><td>" + esc(checkups[i].date) + "</td><td>" + patientName(checkups[i].patientId) +
+            "</td><td>" + doctorName(checkups[i].doctorId) + "</td><td>" + esc(checkups[i].remarks) + "</td></tr>";
     }
     document.getElementById("recentTable").innerHTML = html;
 }
@@ -95,8 +99,8 @@ function showDoctors() {
                 count++;
             }
         }
-        html += "<tr><td>" + doctors[i].id + "</td><td>" + doctors[i].name + "</td><td>" +
-            doctors[i].spec + "</td><td>" + doctors[i].phone + "</td><td>" + count +
+        html += "<tr><td>" + doctors[i].id + "</td><td>" + esc(doctors[i].name) + "</td><td>" +
+            esc(doctors[i].spec) + "</td><td>" + esc(doctors[i].phone) + "</td><td>" + count +
             "</td><td><button onclick='openDoctor(" + doctors[i].id + ")'>View</button></td></tr>";
     }
     document.getElementById("doctorTable").innerHTML = html;
@@ -109,13 +113,16 @@ function openDoctor(id) {
             doc = doctors[i];
         }
     }
+    if (doc == null) {
+        return;
+    }
     var count = 0;
     var pHtml = "";
     for (var j = 0; j < patients.length; j++) {
         if (patients[j].doctorId == id) {
             count++;
-            pHtml += "<tr><td>" + patients[j].id + "</td><td>" + patients[j].name + "</td><td>" +
-                patients[j].age + "</td><td>" + patients[j].type +
+            pHtml += "<tr><td>" + patients[j].id + "</td><td>" + esc(patients[j].name) + "</td><td>" +
+                esc(patients[j].age) + "</td><td>" + esc(patients[j].type) +
                 "</td><td><button onclick='openPatient(" + patients[j].id + ")'>View</button></td></tr>";
         }
     }
@@ -123,8 +130,8 @@ function openDoctor(id) {
         pHtml = "<tr><td colspan='5'>No patients assigned yet</td></tr>";
     }
     document.getElementById("doctorInfo").innerHTML =
-        "<b>Name:</b> " + doc.name + "<br><b>Specialization:</b> " + doc.spec +
-        "<br><b>Phone:</b> " + doc.phone + "<br><b>Total Patients:</b> " + count;
+        "<b>Name:</b> " + esc(doc.name) + "<br><b>Specialization:</b> " + esc(doc.spec) +
+        "<br><b>Phone:</b> " + esc(doc.phone) + "<br><b>Total Patients:</b> " + count;
     document.getElementById("doctorPatients").innerHTML = pHtml;
 
     var cHtml = "";
@@ -132,8 +139,8 @@ function openDoctor(id) {
     for (var k = 0; k < checkups.length; k++) {
         if (checkups[k].doctorId == id) {
             cCount++;
-            cHtml += "<tr><td>" + checkups[k].date + "</td><td>" + patientName(checkups[k].patientId) +
-                "</td><td>" + checkups[k].remarks + "</td></tr>";
+            cHtml += "<tr><td>" + esc(checkups[k].date) + "</td><td>" + patientName(checkups[k].patientId) +
+                "</td><td>" + esc(checkups[k].remarks) + "</td></tr>";
         }
     }
     if (cCount == 0) {
@@ -146,8 +153,8 @@ function openDoctor(id) {
 function showPatients(list) {
     var html = "";
     for (var i = 0; i < list.length; i++) {
-        html += "<tr><td>" + list[i].id + "</td><td>" + list[i].name + "</td><td>" +
-            list[i].age + "</td><td>" + list[i].gender + "</td><td>" + list[i].type +
+        html += "<tr><td>" + list[i].id + "</td><td>" + esc(list[i].name) + "</td><td>" +
+            esc(list[i].age) + "</td><td>" + esc(list[i].gender) + "</td><td>" + esc(list[i].type) +
             "</td><td>" + doctorName(list[i].doctorId) +
             "</td><td><button onclick='openPatient(" + list[i].id + ")'>View</button></td></tr>";
     }
@@ -175,21 +182,24 @@ function openPatient(id) {
             pat = patients[i];
         }
     }
-    var info = "<b>Name:</b> " + pat.name + "<br><b>Age:</b> " + pat.age +
-        "<br><b>Gender:</b> " + pat.gender + "<br><b>Phone:</b> " + pat.phone +
-        "<br><b>Type:</b> " + pat.type + "<br><b>Doctor:</b> " + doctorName(pat.doctorId);
+    if (pat == null) {
+        return;
+    }
+    var info = "<b>Name:</b> " + esc(pat.name) + "<br><b>Age:</b> " + esc(pat.age) +
+        "<br><b>Gender:</b> " + esc(pat.gender) + "<br><b>Phone:</b> " + esc(pat.phone) +
+        "<br><b>Type:</b> " + esc(pat.type) + "<br><b>Doctor:</b> " + doctorName(pat.doctorId);
     if (pat.type == "Regular") {
         for (var j = 0; j < regularPatients.length; j++) {
             if (regularPatients[j].patientId == id) {
-                info += "<br><b>Last Checkup:</b> " + regularPatients[j].last +
-                    "<br><b>Next Checkup:</b> " + regularPatients[j].next;
+                info += "<br><b>Last Checkup:</b> " + esc(regularPatients[j].last) +
+                    "<br><b>Next Checkup:</b> " + esc(regularPatients[j].next);
             }
         }
     } else {
         for (var k = 0; k < newPatients.length; k++) {
             if (newPatients[k].patientId == id) {
-                info += "<br><b>Visit Date:</b> " + newPatients[k].visit +
-                    "<br><b>Disease:</b> " + newPatients[k].disease;
+                info += "<br><b>Visit Date:</b> " + esc(newPatients[k].visit) +
+                    "<br><b>Disease:</b> " + esc(newPatients[k].disease);
             }
         }
     }
@@ -200,8 +210,8 @@ function openPatient(id) {
     for (var m = 0; m < checkups.length; m++) {
         if (checkups[m].patientId == id) {
             cCount++;
-            cHtml += "<tr><td>" + checkups[m].date + "</td><td>" + doctorName(checkups[m].doctorId) +
-                "</td><td>" + checkups[m].remarks + "</td></tr>";
+            cHtml += "<tr><td>" + esc(checkups[m].date) + "</td><td>" + doctorName(checkups[m].doctorId) +
+                "</td><td>" + esc(checkups[m].remarks) + "</td></tr>";
         }
     }
     if (cCount == 0) {
@@ -214,9 +224,9 @@ function openPatient(id) {
 function showCheckups() {
     var html = "";
     for (var i = 0; i < checkups.length; i++) {
-        html += "<tr><td>" + checkups[i].id + "</td><td>" + checkups[i].date + "</td><td>" +
+        html += "<tr><td>" + checkups[i].id + "</td><td>" + esc(checkups[i].date) + "</td><td>" +
             patientName(checkups[i].patientId) + "</td><td>" + doctorName(checkups[i].doctorId) +
-            "</td><td>" + checkups[i].remarks + "</td></tr>";
+            "</td><td>" + esc(checkups[i].remarks) + "</td></tr>";
     }
     document.getElementById("checkupTable").innerHTML = html;
 }
@@ -224,14 +234,14 @@ function showCheckups() {
 function fillLists() {
     var dHtml = "";
     for (var i = 0; i < doctors.length; i++) {
-        dHtml += "<option value='" + doctors[i].id + "'>" + doctors[i].name + "</option>";
+        dHtml += "<option value='" + doctors[i].id + "'>" + esc(doctors[i].name) + "</option>";
     }
     document.getElementById("pDoctor").innerHTML = dHtml;
     document.getElementById("cDoctor").innerHTML = dHtml;
 
     var pHtml = "";
     for (var j = 0; j < patients.length; j++) {
-        pHtml += "<option value='" + patients[j].id + "'>" + patients[j].name + "</option>";
+        pHtml += "<option value='" + patients[j].id + "'>" + esc(patients[j].name) + "</option>";
     }
     document.getElementById("cPatient").innerHTML = pHtml;
 }
@@ -263,16 +273,27 @@ dForm.addEventListener("submit", function (e) {
 var pForm = document.getElementById("patientForm");
 pForm.addEventListener("submit", function (e) {
     e.preventDefault();
+    var age = Number(document.getElementById("pAge").value);
+    if (age < 1 || age > 120) {
+        alert("Please enter a valid age between 1 and 120");
+        return;
+    }
     var p = {
         id: 101 + patients.length,
         name: document.getElementById("pName").value,
-        age: document.getElementById("pAge").value,
+        age: age,
         gender: document.getElementById("pGender").value,
         phone: document.getElementById("pPhone").value,
         type: document.getElementById("pType").value,
         doctorId: document.getElementById("pDoctor").value
     };
     patients.push(p);
+    if (p.type == "Regular") {
+        regularPatients.push({ patientId: p.id, last: "-", next: "-" });
+    } else {
+        var today = new Date().toISOString().slice(0, 10);
+        newPatients.push({ patientId: p.id, visit: today, disease: "-" });
+    }
     refresh();
     pForm.reset();
     alert("Patient added successfully");
@@ -281,11 +302,17 @@ pForm.addEventListener("submit", function (e) {
 var cForm = document.getElementById("checkupForm");
 cForm.addEventListener("submit", function (e) {
     e.preventDefault();
+    var date = document.getElementById("cDate").value;
+    var today = new Date().toISOString().slice(0, 10);
+    if (date > today) {
+        alert("Checkup date cannot be in the future");
+        return;
+    }
     var c = {
         id: checkups.length + 1,
         patientId: document.getElementById("cPatient").value,
         doctorId: document.getElementById("cDoctor").value,
-        date: document.getElementById("cDate").value,
+        date: date,
         remarks: document.getElementById("cRemarks").value
     };
     checkups.push(c);

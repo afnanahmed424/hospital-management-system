@@ -3,19 +3,19 @@ USE HospitalDB;
 
 CREATE TABLE Doctors (
     DoctorID INT PRIMARY KEY,
-    Name VARCHAR(50),
-    Specialization VARCHAR(50),
-    Phone VARCHAR(20)
+    Name VARCHAR(50) NOT NULL,
+    Specialization VARCHAR(50) NOT NULL,
+    Phone VARCHAR(20) NOT NULL
 );
 
 CREATE TABLE Patients (
     PatientID INT PRIMARY KEY,
-    Name VARCHAR(50),
-    Age INT,
-    Gender VARCHAR(10),
-    Phone VARCHAR(20),
-    PatientType VARCHAR(10),
-    DoctorID INT FOREIGN KEY REFERENCES Doctors(DoctorID)
+    Name VARCHAR(50) NOT NULL,
+    Age INT NOT NULL CHECK (Age BETWEEN 1 AND 120),
+    Gender VARCHAR(10) NOT NULL CHECK (Gender IN ('Male', 'Female')),
+    Phone VARCHAR(20) NOT NULL,
+    PatientType VARCHAR(10) NOT NULL CHECK (PatientType IN ('Regular', 'New')),
+    DoctorID INT NOT NULL FOREIGN KEY REFERENCES Doctors(DoctorID)
 );
 
 CREATE TABLE RegularPatients (

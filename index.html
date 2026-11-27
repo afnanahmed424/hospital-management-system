@@ -67,7 +67,7 @@
         <h3 class="sub">Add Patient</h3>
         <form id="patientForm">
             <input type="text" id="pName" placeholder="Patient name" required>
-            <input type="number" id="pAge" placeholder="Age" required>
+            <input type="number" id="pAge" placeholder="Age" min="1" max="120" required>
             <select id="pGender">
                 <option>Male</option>
                 <option>Female</option>
@@ -125,7 +125,7 @@
 
     <section id="patients" style="display:none">
         <h2>Patients</h2>
-        <input type="text" id="searchBox" placeholder="Search patient by name" onkeyup="searchPatients()">
+        <input type="text" id="searchBox" placeholder="Search patient by name" oninput="searchPatients()">
         <table>
             <tr>
                 <th>ID</th>
