@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Hospital Management System</h1>
+        <p>Database Systems Semester Project</p>
+    </header>
+
+    <nav>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#patients">Patients</a>
+        <a href="#add">Add Patient</a>
+    </nav>
+
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card">
+                <h3 id="totalDoctors">0</h3>
+                <p>Total Doctors</p>
+            </div>
+            <div class="card">
+                <h3 id="totalPatients">0</h3>
+                <p>Total Patients</p>
+            </div>
+            <div class="card">
+                <h3 id="regularPatients">0</h3>
+                <p>Regular Patients</p>
+            </div>
+            <div class="card">
+                <h3 id="newPatients">0</h3>
+                <p>New Patients</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors">
+        <h2>Doctors</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+                <th>Patients</th>
+            </tr>
+            <tbody id="doctorTable"></tbody>
+        </table>
+    </section>
+
+    <section id="patients">
+        <h2>Patients</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Type</th>
+                <th>Doctor</th>
+            </tr>
+            <tbody id="patientTable"></tbody>
+        </table>
+    </section>
+
+    <section id="add">
+        <h2>Add Patient</h2>
+        <form id="patientForm">
+            <input type="text" id="pName" placeholder="Patient name" required>
+            <input type="number" id="pAge" placeholder="Age" required>
+            <select id="pGender">
+                <option>Male</option>
+                <option>Female</option>
+            </select>
+            <input type="text" id="pPhone" placeholder="Phone" required>
+            <select id="pType">
+                <option>New</option>
+                <option>Regular</option>
+            </select>
+            <select id="pDoctor"></select>
+            <button type="submit">Add Patient</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Hospital Management System - Database Systems Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
