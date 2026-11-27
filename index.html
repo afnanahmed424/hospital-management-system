@@ -14,14 +14,14 @@
     </header>
 
     <nav>
-        <a href="#dashboard">Dashboard</a>
-        <a href="#doctors">Doctors</a>
-        <a href="#patients">Patients</a>
-        <a href="#add">Add Patient</a>
+        <a href="#" onclick="showPage('admin')">Admin Panel</a>
+        <a href="#" onclick="showPage('doctors')">Doctors</a>
+        <a href="#" onclick="showPage('patients')">Patients</a>
+        <a href="#" onclick="showPage('checkups')">Checkups</a>
     </nav>
 
-    <section id="dashboard">
-        <h2>Dashboard</h2>
+    <section id="admin">
+        <h2>Admin Panel</h2>
         <div class="cards">
             <div class="card">
                 <h3 id="totalDoctors">0</h3>
@@ -39,40 +39,32 @@
                 <h3 id="newPatients">0</h3>
                 <p>New Patients</p>
             </div>
+            <div class="card">
+                <h3 id="totalCheckups">0</h3>
+                <p>Total Checkups</p>
+            </div>
         </div>
-    </section>
 
-    <section id="doctors">
-        <h2>Doctors</h2>
+        <h3 class="sub">Recent Checkups</h3>
         <table>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Specialization</th>
-                <th>Phone</th>
-                <th>Patients</th>
-            </tr>
-            <tbody id="doctorTable"></tbody>
-        </table>
-    </section>
-
-    <section id="patients">
-        <h2>Patients</h2>
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Gender</th>
-                <th>Type</th>
+                <th>Date</th>
+                <th>Patient</th>
                 <th>Doctor</th>
+                <th>Remarks</th>
             </tr>
-            <tbody id="patientTable"></tbody>
+            <tbody id="recentTable"></tbody>
         </table>
-    </section>
 
-    <section id="add">
-        <h2>Add Patient</h2>
+        <h3 class="sub">Add Doctor</h3>
+        <form id="doctorForm">
+            <input type="text" id="dName" placeholder="Doctor name" required>
+            <input type="text" id="dSpec" placeholder="Specialization" required>
+            <input type="text" id="dPhone" placeholder="Phone" required>
+            <button type="submit">Add Doctor</button>
+        </form>
+
+        <h3 class="sub">Add Patient</h3>
         <form id="patientForm">
             <input type="text" id="pName" placeholder="Patient name" required>
             <input type="number" id="pAge" placeholder="Age" required>
@@ -87,6 +79,102 @@
             </select>
             <select id="pDoctor"></select>
             <button type="submit">Add Patient</button>
+        </form>
+    </section>
+
+    <section id="doctors" style="display:none">
+        <h2>Doctors</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Phone</th>
+                <th>Patients</th>
+                <th>Profile</th>
+            </tr>
+            <tbody id="doctorTable"></tbody>
+        </table>
+    </section>
+
+    <section id="doctorProfile" style="display:none">
+        <h2>Doctor Profile</h2>
+        <div id="doctorInfo" class="profile"></div>
+        <h3 class="sub">Assigned Patients</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Type</th>
+                <th>Profile</th>
+            </tr>
+            <tbody id="doctorPatients"></tbody>
+        </table>
+        <h3 class="sub">Checkups Done</h3>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Patient</th>
+                <th>Remarks</th>
+            </tr>
+            <tbody id="doctorCheckups"></tbody>
+        </table>
+        <button onclick="showPage('doctors')">Back to Doctors</button>
+    </section>
+
+    <section id="patients" style="display:none">
+        <h2>Patients</h2>
+        <input type="text" id="searchBox" placeholder="Search patient by name" onkeyup="searchPatients()">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Type</th>
+                <th>Doctor</th>
+                <th>Profile</th>
+            </tr>
+            <tbody id="patientTable"></tbody>
+        </table>
+    </section>
+
+    <section id="patientProfile" style="display:none">
+        <h2>Patient Profile</h2>
+        <div id="patientInfo" class="profile"></div>
+        <h3 class="sub">Checkup History</h3>
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Doctor</th>
+                <th>Remarks</th>
+            </tr>
+            <tbody id="patientCheckups"></tbody>
+        </table>
+        <button onclick="showPage('patients')">Back to Patients</button>
+    </section>
+
+    <section id="checkups" style="display:none">
+        <h2>Checkups</h2>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Remarks</th>
+            </tr>
+            <tbody id="checkupTable"></tbody>
+        </table>
+
+        <h3 class="sub">Add Checkup</h3>
+        <form id="checkupForm">
+            <select id="cPatient"></select>
+            <select id="cDoctor"></select>
+            <input type="date" id="cDate" required>
+            <input type="text" id="cRemarks" placeholder="Remarks" required>
+            <button type="submit">Add Checkup</button>
         </form>
     </section>
 

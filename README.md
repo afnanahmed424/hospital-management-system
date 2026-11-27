@@ -26,7 +26,7 @@ EERD:
 
 - `database/schema.sql` - creates the database, tables and sample data
 - `database/queries.sql` - queries used in the project (joins, group by, search, update, delete)
-- `index.html`, `style.css`, `script.js` - front-end interface made with HTML, CSS and JavaScript
+- `index.html`, `style.css`, `script.js` - front-end interface made with HTML, CSS and JavaScript: an admin panel with hospital counts and recent checkups, a separate profile page for every doctor and every patient, patient search, and forms to add doctors, patients and checkups
 
 ## How to run
 

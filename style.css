@@ -48,6 +48,11 @@ h2 {
     margin-bottom: 18px;
 }
 
+.sub {
+    color: #14666b;
+    margin: 25px 0 12px 0;
+}
+
 .cards {
     display: flex;
     flex-wrap: wrap;
@@ -56,7 +61,7 @@ h2 {
 
 .card {
     flex: 1;
-    min-width: 180px;
+    min-width: 160px;
     background-color: #e6f2f3;
     border: 1px solid #bcd8da;
     border-radius: 8px;
@@ -72,6 +77,7 @@ h2 {
 table {
     width: 100%;
     border-collapse: collapse;
+    margin-bottom: 10px;
 }
 
 th, td {
@@ -102,6 +108,11 @@ input, select {
     font-size: 15px;
 }
 
+#searchBox {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
 button {
     background-color: #14666b;
     color: white;
@@ -114,6 +125,23 @@ button {
 
 button:hover {
     background-color: #0e4d51;
+}
+
+td button {
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+.profile {
+    border: 1px solid #bcd8da;
+    background-color: #e6f2f3;
+    border-radius: 8px;
+    padding: 18px;
+    line-height: 1.9;
+}
+
+.profile b {
+    color: #14666b;
 }
 
 footer {
