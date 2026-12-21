@@ -165,10 +165,11 @@ function showPatients(list) {
 }
 
 function searchPatients() {
-    var word = document.getElementById("searchBox").value.toLowerCase();
+    var word = document.getElementById("searchBox").value.trim().toLowerCase();
     var found = [];
     for (var i = 0; i < patients.length; i++) {
-        if (patients[i].name.toLowerCase().indexOf(word) != -1) {
+        if (patients[i].name.toLowerCase().indexOf(word) != -1 ||
+            patients[i].phone.indexOf(word) != -1) {
             found.push(patients[i]);
         }
     }
