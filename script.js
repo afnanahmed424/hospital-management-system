@@ -261,10 +261,14 @@ dForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = {
         id: doctors.length + 1,
-        name: document.getElementById("dName").value,
-        spec: document.getElementById("dSpec").value,
-        phone: document.getElementById("dPhone").value
+        name: document.getElementById("dName").value.trim(),
+        spec: document.getElementById("dSpec").value.trim(),
+        phone: document.getElementById("dPhone").value.trim()
     };
+    if (!d.name || !d.spec || !d.phone) {
+        alert("Please fill all doctor fields");
+        return;
+    }
     doctors.push(d);
     refresh();
     dForm.reset();
@@ -275,19 +279,23 @@ var pForm = document.getElementById("patientForm");
 pForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var age = Number(document.getElementById("pAge").value);
-    if (age < 1 || age > 120) {
+    if (isNaN(age) || age < 1 || age > 120) {
         alert("Please enter a valid age between 1 and 120");
         return;
     }
     var p = {
         id: 101 + patients.length,
-        name: document.getElementById("pName").value,
+        name: document.getElementById("pName").value.trim(),
         age: age,
         gender: document.getElementById("pGender").value,
-        phone: document.getElementById("pPhone").value,
+        phone: document.getElementById("pPhone").value.trim(),
         type: document.getElementById("pType").value,
         doctorId: document.getElementById("pDoctor").value
     };
+    if (!p.name || !p.phone) {
+        alert("Please fill all patient fields");
+        return;
+    }
     patients.push(p);
     if (p.type == "Regular") {
         regularPatients.push({ patientId: p.id, last: "-", next: "-" });
@@ -304,6 +312,11 @@ var cForm = document.getElementById("checkupForm");
 cForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var date = document.getElementById("cDate").value;
+    var remarks = document.getElementById("cRemarks").value.trim();
+    if (!date || !remarks) {
+        alert("Please fill all checkup fields");
+        return;
+    }
     var today = new Date().toISOString().slice(0, 10);
     if (date > today) {
         alert("Checkup date cannot be in the future");
@@ -314,7 +327,7 @@ cForm.addEventListener("submit", function (e) {
         patientId: document.getElementById("cPatient").value,
         doctorId: document.getElementById("cDoctor").value,
         date: date,
-        remarks: document.getElementById("cRemarks").value
+        remarks: remarks
     };
     checkups.push(c);
     refresh();
